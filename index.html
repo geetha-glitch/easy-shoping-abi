@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Easy Shoping - browse products and buy with one tap." />
+  <title>Easy Shoping</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header" role="banner">
+    <h1 class="header__brand">Easy Shoping</h1>
+    <button type="button" class="header__menu-btn" id="managerToggle" aria-label="Manager menu" aria-expanded="false" aria-controls="managerPanel">
+      <span class="header__menu-icon" aria-hidden="true">&#9881;</span>
+    </button>
+  </header>
+
+  <div class="search-wrap">
+    <label class="visually-hidden" for="searchInput">Search products</label>
+    <input
+      type="search"
+      id="searchInput"
+      class="search-input"
+      placeholder="Search products..."
+      autocomplete="off"
+      enterkeyhint="search"
+    />
+  </div>
+
+  <main class="main" id="main">
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    <p class="empty-state" id="emptyState" hidden>No products yet. Open the manager menu to add one.</p>
+    <p class="empty-state empty-state--search" id="noResultsState" hidden>No products match your search.</p>
+  </main>
+
+  <div class="overlay" id="overlay" hidden aria-hidden="true"></div>
+  <aside
+    class="manager-panel"
+    id="managerPanel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="managerTitle"
+    hidden
+  >
+    <div class="manager-panel__header">
+      <h2 class="manager-panel__title" id="managerTitle">Manager</h2>
+      <button type="button" class="manager-panel__close" id="managerClose" aria-label="Close manager">&times;</button>
+    </div>
+
+    <div class="manager-panel__scroll">
+      <section class="manager-section" aria-labelledby="productListHeading">
+        <h3 class="manager-section__heading" id="productListHeading">Products</h3>
+        <ul class="manager-list" id="managerProductList"></ul>
+      </section>
+
+      <section class="manager-section" aria-labelledby="formHeading">
+        <h3 class="manager-section__heading" id="formHeading" data-form-title>Add product</h3>
+        <form class="manager-form" id="productForm" novalidate>
+          <input type="hidden" id="editId" name="editId" value="" />
+          <div class="field">
+            <label for="fieldName">Product name</label>
+            <input type="text" id="fieldName" name="name" required maxlength="120" autocomplete="off" />
+          </div>
+          <div class="field field--photo">
+            <label for="fieldImageFile">Photo</label>
+            <input type="file" id="fieldImageFile" accept="image/*" />
+            <p class="field-hint">Choose a picture from your phone or PC. It is saved only on this device.</p>
+            <div class="image-preview-wrap">
+              <img id="imagePreview" class="image-preview" alt="" hidden decoding="async" />
+              <p class="image-preview-hint" id="imagePreviewHint">No photo selected yet.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fieldDesc">Description</label>
+            <input type="text" id="fieldDesc" name="description" required maxlength="200" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="fieldBuy">Buy link</label>
+            <input type="url" id="fieldBuy" name="buyLink" inputmode="url" autocomplete="off" placeholder="https://..." />
+          </div>
+          <div class="manager-form__actions">
+            <button type="submit" class="btn btn--primary" id="formSubmit">Save product</button>
+            <button type="button" class="btn btn--ghost" id="formCancelEdit" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </aside>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
